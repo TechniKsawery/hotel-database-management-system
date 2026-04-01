@@ -1,0 +1,8 @@
+- rezerwacja pokoii
+- przyjomowanie gości
+- wymeldowanie 
+- zameldowanie 
+- naliczanie usług
+- anulowanie rezerwacji 
+- rachunek 
+- naliczanie kary 
