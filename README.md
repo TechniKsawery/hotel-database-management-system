@@ -1,36 +1,36 @@
 # Hotel DB SQL Project
 
-Projekt portfolio: baza danych hotelu (MS SQL Server) + prosta strona PHP do podgladu danych.
+Projekt portfolio: zaawansowana baza danych hotelu (MS SQL Server) + nowoczesny panel administracyjny PHP do zarządzania danymi.
 
 ## Co zawiera repo
-- `Ksawery_hotel/tworzenie_bazy.sql` - tworzenie bazy, tabel, kluczy i ograniczen
-- `Ksawery_hotel/inserty.sql` - dane testowe (zanonimizowane)
-- `Ksawery_hotel/procedury.sql` - procedury skladowane
-- `Ksawery_hotel/triggery.sql` - triggery
-- `Ksawery_hotel/widoki.sql` - widoki
-- `strona pod baze/` - prosty frontend PHP
+- `Ksawery_hotel/tworzenie_bazy.sql` - kompletny schemat bazy (tabele, klucze, ograniczenia)
+- `Ksawery_hotel/inserty.sql` - bogaty zestaw danych testowych (zanonimizowanych)
+- `Ksawery_hotel/procedury.sql` - procedury składowane (np. sumowanie opłat)
+- `Ksawery_hotel/triggery.sql` - automatyzacja bazy danych
+- `Ksawery_hotel/widoki.sql` - przydatne widoki analityczne
+- `strona pod baze/` - responsywny dashboard PHP z nawigacją typu "single-page"
 
-## Bezpieczenstwo danych
-- Dane klientow w seedach sa fikcyjne i zanonimizowane.
-- Brak prawdziwych danych osobowych i prywatnych adresow e-mail.
-- Konfiguracja bazy w `strona pod baze/config.php` korzysta z placeholderow.
+## Funkcje Dashboardu
+- **Podgląd wszystkich tabel**: Klienci, Pokoje, Rezerwacje, Płatności, Usługi i Kary.
+- **Sticky Navigation**: Szybki dostęp do każdej sekcji danych.
+- **Modern UI**: Estetyczny, profesjonalny wygląd przygotowany pod portfolio.
+
+## Bezpieczeństwo danych
+- Dane klientów w seedach są całkowicie fikcyjne i zanonimizowane.
+- Brak prawdziwych danych osobowych.
+- Konfiguracja w `config.php` jest przygotowana do łatwej adaptacji lokalnej.
 
 ## Wymagania
-- Microsoft SQL Server
-- PHP 8+
-- Rozszerzenia `pdo_sqlsrv` i `sqlsrv` w PHP
+- Microsoft SQL Server (np. Express)
+- PHP 8.2+
+- Rozszerzenie `pdo_odbc` (lub `sqlsrv`)
 
-## Jak uruchomic
-1. Utworz baze i tabele skryptem:
-   - uruchom `Ksawery_hotel/tworzenie_bazy.sql`
-2. Zaladuj dane testowe:
-   - uruchom `Ksawery_hotel/inserty.sql`
-3. (Opcjonalnie) uruchom obiekty dodatkowe:
-   - `Ksawery_hotel/procedury.sql`
-   - `Ksawery_hotel/triggery.sql`
-   - `Ksawery_hotel/widoki.sql`
-4. Ustaw dane dostepowe i host SQL Server w `strona pod baze/config.php`.
-5. Uruchom PHP i otworz `strona pod baze/index.php`.
+## Jak uruchomić
+1. Utwórz bazę i tabele skryptem: `Ksawery_hotel/tworzenie_bazy.sql`
+2. Załaduj dane testowe: `Ksawery_hotel/inserty.sql`
+3. Uruchom obiekty dodatkowe: `procedury.sql`, `triggery.sql`, `widoki.sql`
+4. Skonfiguruj połączenie w `strona pod baze/config.php`.
+5. Uruchom serwer PHP (np. `php -S localhost:8000`) i ciesz się podglądem!
 
-## Uwaga
-Kod strony jest celowo prosty (wersja edukacyjna/portfolio).
+## Autor
+Ksawery Bloch - Projekt stworzony na potrzeby portfolio.
