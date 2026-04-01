@@ -1,12 +1,12 @@
 <?php
 // Dane do połączenia z bazą danych
-$host = "localhost\\SQLEXPRESS";
+$host = "localhost\\SQLEXPRESS01";
 $database = "baza_hotel"; // Nazwa Twojej bazy danych
-$user = "twoj_uzytkownik";
-$password = "twoje_haslo";
+$user = "";
+$password = "";
 
 // Tworzenie połączenia
-$dsn = "sqlsrv:Server=$host;Database=$database;TrustServerCertificate=1";
+$dsn = "odbc:Driver={ODBC Driver 17 for SQL Server};Server=$host;Database=$database;Trusted_Connection=yes;TrustServerCertificate=yes;";
 
 try {
     $conn = new PDO($dsn, $user, $password, [
