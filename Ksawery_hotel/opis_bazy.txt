@@ -1,26 +1,26 @@
 OPIS BAZY:
 
-Baza danych hotelu, zawiera informacje dotycz¹ce goœci rezerwuj¹cych pobyt w hotelu, us³ug oferowanych przez hotel, dostêpnoœci i liczby pokoi oraz p³atnoœci.
+Baza danych hotelu, zawiera informacje dotyczÄ…ce goÅ›ci rezerwujÄ…cych pobyt w hotelu, usÅ‚ug oferowanych przez hotel, dostÄ™pnoÅ›ci i liczby pokoi oraz pÅ‚atnoÅ›ci.
 
 
-Baza sklada siê z 9 tabel, w tym z trzech tabel s³ownikowych (TYPY_USLUG, KARY, US£UGI) oraz 6 inncyh tabel po³¹czonych relacjami.
+Baza skÅ‚ada siÄ™ z 9 tabel, w tym z trzech tabel sÅ‚ownikowych (TYPY_POKOI, KARY, USÅUGI) oraz 6 innych tabel poÅ‚Ä…czonych relacjami.
 
-O ka¿dym kliencie s¹ gromadzone informacje dotycz¹ce danych osobowych jak: imiê, nazwisko, p³eæ, numer pesel, numer telefonu oraz emial. Dane musz¹ byæ unikatowe na poziomie imienia, nazwiska i peselu.
-
-
-Ka¿dy klient mo¿e dokonaæ wielu rezerwacji. Aby zapobiec duplikacji wynajmu tego samego pokoju w danym okresie czasu zastosowano uniqa na poziomie kolumn: od_kiedy, do_kiedy, id_pokoju w tabeli rezerwacje.
+O kaÅ¼dym kliencie sÄ… gromadzone informacje dotyczÄ…ce danych osobowych jak: imiÄ™, nazwisko, pÅ‚eÄ‡, numer pesel, numer telefonu oraz email. Dane muszÄ… byÄ‡ unikatowe na poziomie imienia, nazwiska i peselu.
 
 
-Klienci za wszelkiego typu zniszczenia mog¹ zostaæ ukarani karami pieniê¿nymi. Informacje o typach kar znajduj¹ siê w tabeli kary, natomiast tabela otrzymane_kary zawiera informacje o karach (zero, jednej lub wielu) jakich dopuœci³ siê dany klient w ramach danej rezerwacji.
-Na tej podstawie naliczane s¹ kary.
+KaÅ¼dy klient moÅ¼e dokonaÄ‡ wielu rezerwacji. Aby zapobiec duplikacji wynajmu tego samego pokoju w danym okresie czasu zastosowano uniqa na poziomie kolumn: od_kiedy, do_kiedy, id_pokoju w tabeli rezerwacje.
 
 
-Klient mo¿e tak¿e korzystaæ z usu³ug oferowanych przez hotel. Lista usu³g znajduje siê w tabeli s³ownikowej: uslugi.
-Z kolei w tabeli wykupione_uslugi gromadzone s¹ dane na temat uslug, z których korzysta³ klient w ramach danej rezerwacji.
+Klienci za wszelkiego typu zniszczenia mogÄ… zostaÄ‡ ukarani karami pieniÄ™Å¼nymi. Informacje o typach kar znajdujÄ… siÄ™ w tabeli kary, natomiast tabela otrzymane_kary zawiera informacje o karach (zero, jednej lub wielu) jakich dopuÅ›ciÅ‚ siÄ™ dany klient w ramach danej rezerwacji.
+Na tej podstawie naliczane sÄ… kary.
 
-Istnieje tak¿e tabela o nazwie POKOJE przechowuj¹ca informacje o pokojach hotelowych. Ka¿dy pokój ma unikatowy numer oraz musi mieæ œciœle okreœlony typ (standard, premium), który to przechowywany jest w tabeli s³ownikowej TYPY_POKOI.
 
-W tabeli tej nazwy typów pokoi s¹ unikatowe.
-Wa¿n¹ tabel¹ jest tak¿e ta przechowuj¹ca informacje o stanie p³atnoœci za pobyt czyli tabela PLATNOSCI. Znajduj¹ siê w niej referencje do tabeli rezerwacje.
+Klient moÅ¼e takÅ¼e korzystaÄ‡ z usÅ‚ug oferowanych przez hotel. Lista usÅ‚ug znajduje siÄ™ w tabeli sÅ‚ownikowej: uslugi.
+Z kolei w tabeli wykupione_uslugi gromadzone sÄ… dane na temat usÅ‚ug, z ktÃ³rych korzystaÅ‚ klient w ramach danej rezerwacji.
 
-Ka¿da p³¹tnoœæ jest unikatowa na poziomie kolumn: id_rezerwacji i statusu_platnosci. 
+Istnieje takÅ¼e tabela o nazwie POKOJE przechowujÄ…ca informacje o pokojach hotelowych. KaÅ¼dy pokÃ³j ma unikatowy numer oraz musi mieÄ‡ Å›ciÅ›le okreÅ›lony typ (standard, premium), ktÃ³ry to przechowywany jest w tabeli sÅ‚ownikowej TYPY_POKOI.
+
+W tabeli tej nazwy typÃ³w pokoi sÄ… unikatowe.
+WaÅ¼nÄ… tabelÄ… jest takÅ¼e ta przechowujÄ…ca informacje o stanie pÅ‚atnoÅ›ci za pobyt czyli tabela PLATNOSCI. ZnajdujÄ… siÄ™ w niej referencje do tabeli rezerwacje.
+
+KaÅ¼da pÅ‚atnoÅ›Ä‡ jest unikatowa na poziomie kolumn: id_rezerwacji i status_platnosci. 
