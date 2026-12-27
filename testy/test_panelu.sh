@@ -45,5 +45,6 @@ sprawdz "nowa usługa i suma" "SUMA USŁUG TO:" formularze/uslugi.php usluga=1 r
 sprawdz "nowa kara i suma" "SUMA KAR TO:" formularze/kary.php kara=1 rezerwacja=1
 sprawdz "błędna kara" "Nie udało się dodać nowej kary" formularze/kary.php kara=9999 rezerwacja=1
 
-if grep -E "PHP (Warning|Fatal|Notice|Deprecated)" "$LOG"; then echo "BŁĄD  ostrzeżenia PHP"; BLEDY=1; fi
+# Tylko komunikaty z plików projektu; ostrzeżenia konfiguracji samego PHP ("in Unknown") pomijamy.
+if grep -E "PHP (Warning|Fatal|Notice|Deprecated)" "$LOG" | grep -F " in $PWD/"; then echo "BŁĄD  ostrzeżenia PHP"; BLEDY=1; fi
 exit $BLEDY
