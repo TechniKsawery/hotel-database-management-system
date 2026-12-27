@@ -1,0 +1,14 @@
+# Archiwa i binaria sterowników (nie trzymamy ich w repo)
+*.7z
+*.zip
+*.dll
+*.pdb
+
+# Lokalna konfiguracja / sekrety
+strona pod baze/config.local.php
+*.env
+.env
+
+# System
+.DS_Store
+Thumbs.db
