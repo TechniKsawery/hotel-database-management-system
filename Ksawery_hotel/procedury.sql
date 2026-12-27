@@ -1,4 +1,4 @@
---procedura 1: dodawanie nowego klienta
+-- Procedura 1: dodawanie nowego klienta
 CREATE OR ALTER PROCEDURE DodajKlienta
 	@imie		 VARCHAR(30),
 	@nazwisko	 VARCHAR(50),
@@ -6,95 +6,71 @@ CREATE OR ALTER PROCEDURE DodajKlienta
 	@pesel		 VARCHAR(11),
 	@email		 VARCHAR(50),
 	@nr_telefonu VARCHAR(9)
-
 AS
 BEGIN
-	
-	--walidacje
-	IF(@imie IS NULL)
-		BEGIN
-			RAISERROR('Imi� nie mo�e by� puste!', 10, 11)
-		END
+	SET NOCOUNT ON;
 
-	IF(@nazwisko IS NULL)
-		BEGIN
-			RAISERROR('Nazwisko nie mo�e by� puste!', 10, 11)
-		END
+	-- Walidacje: THROW przerywa procedurę, więc niepełny rekord nigdy nie trafi do INSERT.
+	IF (@imie IS NULL)
+		THROW 50001, N'Imię nie może być puste!', 1;
 
-	IF(@plec IS NULL)
-		BEGIN
-			RAISERROR('P�e� musi posiada� warto��!', 10, 11)
-		END
+	IF (@nazwisko IS NULL)
+		THROW 50002, N'Nazwisko nie może być puste!', 1;
 
-	IF(@pesel IS NULL)
-		BEGIN
-			RAISERROR('Pesel nie mo�e by� pusty!', 10, 11)
-		END
+	IF (@plec IS NULL)
+		THROW 50003, N'Płeć musi posiadać wartość!', 1;
 
-	IF(@nr_telefonu IS NULL)
-		BEGIN
-			RAISERROR('Numer telefonu nie mo�e by� pusty!', 10, 11)
-		END
+	IF (@pesel IS NULL)
+		THROW 50004, N'Pesel nie może być pusty!', 1;
+
+	IF (@nr_telefonu IS NULL)
+		THROW 50005, N'Numer telefonu nie może być pusty!', 1;
 
 	INSERT INTO klienci (imie, nazwisko, plec, pesel, email, nr_telefonu)
 	VALUES (@imie, @nazwisko, @plec, @pesel, @email, @nr_telefonu);
-
 END;
+GO
 
-
---wywolanie procedury
+-- Przykład wywołania
 EXEC DodajKlienta 'Adam', 'Przyklad', 'M', '55555555555', 'adam.przyklad@example.com', '500000005';
+GO
+
+SELECT * FROM klienci;
+GO
 
 
-select * from klienci;
-
-
-
-
-
-
-
---procedura 2: sumuje wszystkie oplaty klienta i robi updata w tabeli ezerwacje
+-- Procedura 2: sumuje opłaty rezerwacji (pokój + usługi + kary) i zapisuje wynik w tabeli rezerwacje
 CREATE OR ALTER PROCEDURE SumujOplaty
-	@id_rezerwacji		 int
-
+	@id_rezerwacji INT
 AS
 BEGIN
+	SET NOCOUNT ON;
 
-	DECLARE
-	@l_wynik INT;
-
+	-- FLOAT, tak jak kolumny z cenami: INT ucinałby grosze.
+	DECLARE @l_wynik FLOAT;
 
 	SELECT @l_wynik = x.cena_pokoju + x.cena_uslug + x.kwota_kar
 	FROM (
-		select 
-			(select cena from pokoje p where p.id_pokoju = r.id_pokoju) cena_pokoju,
-			(select ISNULL(SUM(u.cena), 0) 
-			   from uslugi u 
-			   join wykupione_uslugi w on w.id_uslugi = u.id_uslugi
-			   where w.id_rezerwacji = r.id_rezerwacji) cena_uslug,
-			(select ISNULL(SUM(k.kwota), 0)  
-			   from kary k
-			   join otrzymane_kary o on o.id_kary = k.id_kary
-			   where o.id_rezerwacji = r.id_rezerwacji) kwota_kar
-		  from rezerwacje r
-		 where r.id_rezerwacji = @id_rezerwacji
+		SELECT
+			(SELECT p.cena FROM pokoje p WHERE p.id_pokoju = r.id_pokoju) cena_pokoju,
+			(SELECT ISNULL(SUM(u.cena), 0)
+			   FROM uslugi u
+			   JOIN wykupione_uslugi w ON w.id_uslugi = u.id_uslugi
+			  WHERE w.id_rezerwacji = r.id_rezerwacji) cena_uslug,
+			(SELECT ISNULL(SUM(k.kwota), 0)
+			   FROM kary k
+			   JOIN otrzymane_kary o ON o.id_kary = k.id_kary
+			  WHERE o.id_rezerwacji = r.id_rezerwacji) kwota_kar
+		  FROM rezerwacje r
+		 WHERE r.id_rezerwacji = @id_rezerwacji
 	) x;
 
 	UPDATE rezerwacje
 	   SET kwota_do_zaplaty = @l_wynik
 	 WHERE id_rezerwacji = @id_rezerwacji;
 END;
+GO
 
---wywo�anie procedury: sumuje op�aty dla rezerwacji nr 2
+-- Przykład wywołania: sumuje opłaty dla rezerwacji nr 2
 EXEC SumujOplaty 2;
-
-
-
-
-
-
-
-
-
-
+GO

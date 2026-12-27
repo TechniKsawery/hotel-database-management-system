@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baza Hotelowa — demo (dane przykładowe)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .demo-banner{background:#fff3cd;color:#664d03;border-bottom:1px solid #ffecb5;
+            padding:10px 20px;text-align:center;font-size:.95em}
+        .demo-banner code{background:#00000012;padding:1px 6px;border-radius:4px}
+        .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.8em;font-weight:700}
+        .ok{background:#d1e7dd;color:#0f5132}.no{background:#f8d7da;color:#842029}
+    </style>
+</head>
+<body>
+    <div class="demo-banner">
+        🏨 <strong>Statyczne demo portfolio</strong> — ta strona pokazuje interfejs panelu z
+        <strong>przykładowymi, w pełni fikcyjnymi danymi</strong>. Wersja produkcyjna (PHP + PDO)
+        czyta dane z bazy <code>MS SQL Server</code> — zob. <a href="https://github.com/TechniKsawery/hotel-database-management-system">repozytorium</a>.
+    </div>
+    <header>
+        <h1>System Rezerwacji Hotelowej</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#klienci">Klienci</a></li>
+            <li><a href="#typy_pokoi">Typy Pokoi</a></li>
+            <li><a href="#pokoje">Pokoje</a></li>
+            <li><a href="#rezerwacje">Rezerwacje</a></li>
+            <li><a href="#uslugi">Usługi</a></li>
+            <li><a href="#kary">Kary</a></li>
+            <li><a href="#platnosci">Płatności</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="klienci">
+            <h2>Tabela Klienci</h2>
+            <table>
+                <tr><th>id_klienta</th><th>imie</th><th>nazwisko</th><th>plec</th><th>pesel</th><th>email</th><th>nr_telefonu</th></tr>
+                <tr><td>1</td><td>Jan</td><td>Testowy</td><td>M</td><td>11111111111</td><td>jan.testowy@example.com</td><td>500000001</td></tr>
+                <tr><td>2</td><td>Anna</td><td>Przykladowa</td><td>K</td><td>22222222222</td><td>anna.przykladowa@example.com</td><td>500000002</td></tr>
+                <tr><td>3</td><td>Piotr</td><td>Demo</td><td>M</td><td>33333333333</td><td>piotr.demo@example.com</td><td>500000003</td></tr>
+                <tr><td>4</td><td>Ewa</td><td>Portfolio</td><td>K</td><td>44444444444</td><td>ewa.portfolio@example.com</td><td>500000004</td></tr>
+            </table>
+        </section>
+
+        <section id="typy_pokoi">
+            <h2>Typy Pokoi</h2>
+            <table>
+                <tr><th>id_typu_pokoju</th><th>nazwa</th><th>opis</th></tr>
+                <tr><td>1</td><td>Standard</td><td>wyposażenie standardowe</td></tr>
+                <tr><td>2</td><td>Premium</td><td>—</td></tr>
+                <tr><td>3</td><td>Apartament</td><td>—</td></tr>
+                <tr><td>4</td><td>Ekonomiczny</td><td>—</td></tr>
+            </table>
+        </section>
+
+        <section id="pokoje">
+            <h2>Pokoje</h2>
+            <table>
+                <tr><th>nr_pokoju</th><th>cena</th><th>ilosc_lozek</th><th>ilosc_osob</th><th>typ</th></tr>
+                <tr><td>1</td><td>200</td><td>1</td><td>1</td><td>Ekonomiczny</td></tr>
+                <tr><td>2</td><td>1900</td><td>2</td><td>4</td><td>Premium</td></tr>
+                <tr><td>3</td><td>3000</td><td>4</td><td>8</td><td>Apartament</td></tr>
+                <tr><td>4</td><td>1000</td><td>2</td><td>2</td><td>Standard</td></tr>
+            </table>
+        </section>
+
+        <section id="rezerwacje">
+            <h2>Rezerwacje</h2>
+            <table id="tbl-rez">
+                <tr><th>id</th><th>klient</th><th>pokój</th><th>od_kiedy</th><th>do_kiedy</th><th>zameldowanie</th><th>wymeldowanie</th><th>anulowana</th></tr>
+            </table>
+        </section>
+
+        <section id="uslugi">
+            <h2>Usługi i Wykupione Usługi</h2>
+            <h3>Dostępne usługi</h3>
+            <table>
+                <tr><th>id_uslugi</th><th>nazwa</th><th>cena</th><th>opis</th></tr>
+                <tr><td>1</td><td>Basen</td><td>1000</td><td>—</td></tr>
+                <tr><td>2</td><td>Sauna</td><td>500</td><td>—</td></tr>
+                <tr><td>3</td><td>Aqua Park</td><td>200</td><td>za godzinę</td></tr>
+                <tr><td>4</td><td>Barek</td><td>600</td><td>—</td></tr>
+            </table>
+        </section>
+
+        <section id="kary">
+            <h2>Kary</h2>
+            <table>
+                <tr><th>id_kary</th><th>nazwa</th><th>kwota</th></tr>
+                <tr><td>1</td><td>rozbicie szyby</td><td>2000</td></tr>
+                <tr><td>2</td><td>Zgubienie klucza</td><td>10000</td></tr>
+                <tr><td>3</td><td>porysowanie ścian</td><td>100</td></tr>
+                <tr><td>4</td><td>zalanie łazienki</td><td>500</td></tr>
+                <tr><td>5</td><td>zabranie ręcznika</td><td>200</td></tr>
+            </table>
+        </section>
+
+        <section id="platnosci">
+            <h2>Płatności</h2>
+            <table>
+                <tr><th>id_rezerwacji</th><th>kwota</th><th>status</th></tr>
+                <tr><td>4</td><td>1</td><td><span class="badge ok">zapłacona</span></td></tr>
+                <tr><td>3</td><td>1</td><td><span class="badge ok">zapłacona</span></td></tr>
+                <tr><td>2</td><td>1</td><td><span class="badge no">niezapłacona</span></td></tr>
+                <tr><td>1</td><td>1</td><td><span class="badge no">niezapłacona</span></td></tr>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <p>© Baza Hotelowa — demo portfolio. Dane całkowicie fikcyjne.</p>
+    </footer>
+
+    <script>
+        // Daty liczone względem "dziś", tak jak GETDATE() w skrypcie inserty.sql.
+        const d = (off) => { const x = new Date(); x.setDate(x.getDate() + off);
+            return x.toISOString().slice(0, 10); };
+        const rez = [
+            [1, 'Jan Testowy',  'Pokój 2', d(0),   d(7),  d(0),  '—',   'nie'],
+            [2, 'Anna Przykladowa', 'Pokój 1', d(-10), d(20), d(-5), d(20), 'nie'],
+            [3, 'Piotr Demo',   'Pokój 4', d(-8),  d(3),  d(-8), '—',   'nie'],
+            [3, 'Piotr Demo',   'Pokój 3', d(0),   d(50), d(0),  '—',   'nie'],
+        ];
+        const t = document.getElementById('tbl-rez');
+        for (const r of rez) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = r.map(c => `<td>${c}</td>`).join('');
+            t.appendChild(tr);
+        }
+    </script>
+</body>
+</html>

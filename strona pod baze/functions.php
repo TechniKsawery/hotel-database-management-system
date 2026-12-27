@@ -13,7 +13,8 @@ function displayTable($table) {
         $stmt = $conn->query("SELECT TOP 100 * FROM [$table]");
         $rows = $stmt->fetchAll();
     } catch (PDOException $e) {
-        echo "Błąd zapytania: " . htmlspecialchars($e->getMessage());
+        error_log("Błąd zapytania do tabeli $table: " . $e->getMessage());
+        echo "Błąd zapytania.";
         return;
     }
 
