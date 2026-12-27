@@ -19,6 +19,7 @@
             <li><a href="#uslugi">Usługi</a></li>
             <li><a href="#kary">Kary</a></li>
             <li><a href="#platnosci">Płatności</a></li>
+            <li><a href="formularze/index.php">Formularze</a></li>
         </ul>
     </nav>
     <main>
