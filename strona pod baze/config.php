@@ -14,7 +14,10 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
 } catch (PDOException $e) {
-    die("Błąd połączenia z bazą danych: " . $e->getMessage());
+    // Szczegóły (nazwa serwera, sterownik) trafiają tylko do logu, nie do przeglądarki.
+    error_log("Błąd połączenia z bazą danych: " . $e->getMessage());
+    http_response_code(503);
+    die("Błąd połączenia z bazą danych.");
 }
 
 // Sprawdzenie połączenia

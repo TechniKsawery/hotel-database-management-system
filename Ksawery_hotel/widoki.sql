@@ -1,39 +1,38 @@
-
--- widok 1
--- wykaz klientÛw (imie i nazwisko) i dokonanych przez nich rezerwacji
+-- Widok 1: wykaz klient√≥w (imiƒô i nazwisko) i dokonanych przez nich rezerwacji
 CREATE OR ALTER VIEW rezerwacje_klientow AS
-SELECT k.imie + ' ' + k.nazwisko as dane_klienta,
-	   r.do_kiedy rezerwacja_od,
+SELECT k.imie + ' ' + k.nazwisko AS dane_klienta,
+	   r.od_kiedy rezerwacja_od,
 	   r.do_kiedy rezerwacja_do,
-	   --r.zameldowanie,
-	   --r.wymeldowanie,
-	   CASE 
+	   CASE
 		WHEN r.czy_anulowana = 1 THEN 'TAK'
 		ELSE 'NIE'
 	   END czy_anulowana,
 	   p.nr_pokoju,
-	   CONCAT(p.cena,' z≥') cena_pokoju ,
+	   CONCAT(p.cena, N' z≈Ç') cena_pokoju,
 	   tp.nazwa typ_pokoju
   FROM klienci k
   JOIN rezerwacje r ON k.id_klienta = r.id_klienta
   JOIN pokoje p ON p.id_pokoju = r.id_pokoju
   JOIN typy_pokoi tp ON tp.id_typu_pokoju = p.id_typu_pokoju;
+GO
 
-  select * from rezerwacje_klientow;
-  
-  
---widok 2
--- wykaz klientÛw ktÛrzy wykupili dodatkowe uslugi
+SELECT * FROM rezerwacje_klientow;
+GO
+
+
+-- Widok 2: wykaz klient√≥w, kt√≥rzy wykupili dodatkowe us≈Çugi
 CREATE OR ALTER VIEW wykupione_uslugi_klientow AS
 SELECT k.imie + ' ' + k.nazwisko dane_klienta,
 	   r.od_kiedy,
 	   r.do_kiedy,
 	   w.data_uslugi,
 	   u.nazwa,
-	   CONCAT(u.cena, ' z≥') cena
+	   CONCAT(u.cena, N' z≈Ç') cena
   FROM klienci k
   JOIN rezerwacje r ON k.id_klienta = r.id_klienta
   JOIN wykupione_uslugi w ON w.id_rezerwacji = r.id_rezerwacji
   JOIN uslugi u ON u.id_uslugi = w.id_uslugi;
+GO
 
-  select * from wykupione_uslugi_klientow;
+SELECT * FROM wykupione_uslugi_klientow;
+GO

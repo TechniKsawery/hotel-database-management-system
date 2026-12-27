@@ -8,7 +8,7 @@ VALUES
 --DODAWANIE DANYCH DO TYPOW POKOI
 INSERT INTO typy_pokoi (nazwa, opis)
 VALUES 
-('Standard', 'wyposarzenie standardowe'),
+('Standard', 'wyposażenie standardowe'),
 ('Premium', NULL),
 ('Apartament', NULL),
 ('Ekonomiczny', NULL);
@@ -32,7 +32,7 @@ INSERT INTO uslugi (nazwa, cena, opis)
 VALUES 
 ('Basen', 1000, NULL),
 ('Sauna', 500, NULL),
-('Aqua Park', 200, 'za godzzinę'),
+('Aqua Park', 200, 'za godzinę'),
 ('Barek', 600, NULL);
 --DODWANIE DANYCH DO TABELKI REZERWACJE 
 INSERT INTO rezerwacje (id_klienta, id_pokoju, od_kiedy, do_kiedy, zameldowanie, wymeldowanie, czy_anulowana, kwota_do_zaplaty)

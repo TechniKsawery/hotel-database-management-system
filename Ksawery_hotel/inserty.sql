@@ -9,7 +9,7 @@ VALUES
 --DODAWANIE DANYCH DO TYPOW POKOI
 INSERT INTO typy_pokoi (nazwa, opis)
 VALUES 
-('Standard', 'wyposarzenie standardowe'),
+('Standard', 'wyposażenie standardowe'),
 ('Premium', NULL),
 ('Apartament', NULL),
 ('Ekonomiczny', NULL);
