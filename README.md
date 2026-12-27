@@ -1,5 +1,9 @@
 # Hotel DB SQL Project / Projekt bazy danych hotelu
 
+> 🔗 **Live demo (panel z danymi przykładowymi):** https://techniksawery.github.io/hotel-database-management-system/
+>
+> Demo to statyczna kopia panelu z w pełni fikcyjnymi danymi. Wersja produkcyjna (PHP + PDO) czyta dane z bazy MS SQL Server.
+
 ---  
 ### English — Hotel DB SQL Project
 
@@ -27,6 +31,7 @@ Requirements
 - Microsoft SQL Server (e.g., Express)
 - PHP 8.2+
 - `pdo_odbc` extension (or `sqlsrv`)
+- Microsoft ODBC/SQLSRV drivers for PHP — download from Microsoft (not bundled in this repo)
 
 How to run
 1. Create the database and tables: `Ksawery_hotel/tworzenie_bazy.sql`  
@@ -66,6 +71,7 @@ Wymagania
 - Microsoft SQL Server (np. Express)
 - PHP 8.2+
 - Rozszerzenie `pdo_odbc` (lub `sqlsrv`)
+- Sterowniki Microsoft ODBC/SQLSRV dla PHP — pobierz ze stron Microsoftu (nie są dołączone do repo)
 
 Jak uruchomić
 1. Utwórz bazę i tabele skryptem: `Ksawery_hotel/tworzenie_bazy.sql`  
