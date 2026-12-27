@@ -22,7 +22,7 @@ jobs:
           SA_PASSWORD="Ci$(openssl rand -hex 12)aA1!"
           echo "::add-mask::$SA_PASSWORD"
           echo "SA_PASSWORD=$SA_PASSWORD" >> "$GITHUB_ENV"
-          docker run -d --name sql -e ACCEPT_EULA=Y -e MSSQL_PID=Developer \
+          docker run -d --name sql -p 1433:1433 -e ACCEPT_EULA=Y -e MSSQL_PID=Developer \
             -e "MSSQL_SA_PASSWORD=$SA_PASSWORD" mcr.microsoft.com/mssql/server:2022-latest
           for i in $(seq 1 45); do
             docker exec sql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$SA_PASSWORD" -Q "SELECT 1" >/dev/null 2>&1 && exit 0
@@ -49,3 +49,24 @@ jobs:
             INSERT INTO rezerwacje (id_klienta, id_pokoju, od_kiedy, do_kiedy, kwota_do_zaplaty)
             VALUES (1, 1, '2030-01-01', '2030-01-05', 200);
             IF (SELECT COUNT(*) FROM rezerwacje) <> @przed + 1 THROW 60000, 'BI_REZERWACJE odrzucil poprawna rezerwacje', 1;"
+
+      - name: Install ODBC driver
+        run: |
+          if ! odbcinst -q -d 2>/dev/null | grep -q "ODBC Driver 18"; then
+            curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/microsoft-prod.gpg
+            curl -sSL "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list" | sudo tee /etc/apt/sources.list.d/mssql-release.list
+            sudo apt-get update
+            sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18 unixodbc
+          fi
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_odbc
+
+      - name: Test PHP panel
+        env:
+          DB_HOST: 127.0.0.1,1433
+          DB_DRIVER: ODBC Driver 18 for SQL Server
+          DB_USER: sa
+        run: DB_PASSWORD="$SA_PASSWORD" testy/test_panelu.sh

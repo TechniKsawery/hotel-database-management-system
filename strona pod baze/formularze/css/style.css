@@ -1,0 +1,64 @@
+body,h1,h2,h3,h4,h5,h6,
+.w3-wide {
+	font-family: "Montserrat", sans-serif;
+}
+
+nav.w3-sidebar{
+	top: 0;
+	z-index:3;
+	width:300px;
+	font-weight:bold;
+}
+
+#dodaj_klienta{
+	margin-top: 50px;
+}
+
+.f_span{
+	display: block;
+}
+
+.f_span input{
+	width: 100%;
+	max-width: 280px;
+	border-radius: 5px;
+}
+
+#dodaj_klienta .f_span label{
+	min-width: 190px;
+	display: inline-block;
+	font-weight: bold;
+}
+
+#lista_klientow{
+	margin-top: 30px;
+}
+
+.f_span select{
+	max-width: 100%;
+}
+
+.tresc{
+	margin: 0 40px 40px 340px;
+}
+
+@media (max-width: 992px){
+	nav.w3-sidebar{
+		position: static !important;
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.tresc{
+		margin: 0 16px 32px;
+	}
+}
+
+.komunikat-ok{
+	color: green;
+}
+
+.komunikat-blad{
+	color: red;
+}
